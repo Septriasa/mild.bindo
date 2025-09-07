@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waktu Digital Sehat & Chronotype</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f5f5;
+            padding: 20px;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #f0f5f5;
+        }
+
+        /* Header dengan speech bubble */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header-icons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .left-icon, .right-icon {
+            width: 80px;
+            height: 80px;
+            background: #5dbab5;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-left: 1rem;
+            margin-right: 1rem;
+        }
+
+        .right-icon {
+            background: #6a7b8a;
+        }
+
+        .speech-bubble {
+            background: #5dbab5;
+            color: white;
+            padding: 25px 40px;
+            border-radius: 30px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #5dbab5;
+        }
+
+        /* Cards layout */
+        .cards-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: stretch;
+        }
+
+        .card {
+            background: #5dbab5;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            flex: 1;
+            position: relative;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Wide card untuk productivity */
+        .wide-card {
+            background: #5dbab5;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .wide-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Orange card */
+        .orange-card {
+            background: #e67e52;
+            flex: 1.2;
+        }
+
+        /* Productivity phases */
+        .phases-card {
+            background: #5dbab5;
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .phases-list {
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .phases-list li {
+            margin-bottom: 10px;
+            list-style: none;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .phases-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Bottom illustration */
+        .bottom-illustration {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .robot-icon, .plant-icon {
+            width: 80px;
+            height: 80px;
+            background: #6a7b8a;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .plant-icon {
+            background: #8db899;
+        }
+
+        /* Chronotypes section */
+        .chronotypes-section {
+            background: #5dbab5;
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .chronotypes-title {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .chronotypes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .chronotype-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .chronotype-number {
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: #5dbab5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .chronotype-card h3 {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .chronotype-card p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        /* Person icon for chronotypes */
+        .person-icon {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Conclusion section */
+        .conclusion-section {
+            background: #5dbab5;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .conclusion-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .conclusion-section h3 {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .conclusion-section p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #5dbab5;
+            color: white;
+            border-radius: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cards-row {
+                flex-direction: column;
+            }
+            
+            .chronotypes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-icons {
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .speech-bubble {
+                font-size: 1.4rem;
+                padding: 20px 25px;
+            }
+            
+            .bottom-illustration {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-icons">
+                <div class="left-icon">🌐</div>
+                <div class="speech-bubble">
+                    Waktu Digital Sehat : Kapan Waktu Produktif mu?
+                </div>
+                <div class="right-icon">👁️</div>
+            </div>
+        </div>
+
+        <!-- First row of cards -->
+        <div class="cards-row">
+            <div class="card">
+                <div class="card-icon">❓</div>
+                <h3>Waktu digital sehat itu apa?</h3>
+                <p>Kesehatan digital adalah kondisi kesejahteraan seseorang dalam menggunakan teknologi digital secara bijak dan seimbang, sehingga tidak merugikan aspek fisik, mental, maupun sosial.</p>
+            </div>
+            <div class="card orange-card">
+                <div class="card-icon">📘</div>
+                <h3>Bagaimana mengetahui jam produktif kita?</h3>
+                <p>Kita dapat menggunakan jam biologis atau dinamakan chronotype untuk mengetahui nya. Jam biologis adalah cara untuk kita mengetahui dinamika waktu dan energi dalam kegiatan sehari-hari. Kapan kita dapat fokus secara intens untuk bekerja, kapan energi dan waktu yang tepat untuk berolahraga, dan kapan energi kita mulai lelah dan saatnya beristirahat.</p>
+            </div>
+        </div>
+
+        <!-- Wide card -->
+        <div class="wide-card">
+            <div class="card-icon">⏰</div>
+            <h3>Untuk apa mengetahui jam produktif?</h3>
+            <p>Mengidentifikasi jam produktif secara efektif adalah kunci utama untuk mengelola produktivitas secara keseluruhan. Dengan menyadari pola-pola dalam aktivitas dan merencanakan strategi yang tepat, kamu dapat mengoptimalkan penggunaan waktu dan mencapai hasil yang lebih baik dalam pekerjaanmu.</p>
+        </div>
+
+        <!-- Productivity phases -->
+        <div class="phases-card">
+            <div class="card-icon">👤</div>
+            <h3>Secara ilmiah akan merasakan 3 fase produktif dalam sehari, yakni:</h3>
+            <ul class="phases-list">
+                <li><strong>Peak:</strong> kondisi saat fokus dan kondisi tubuh dalam performa sangat prima untuk melakukan produktivitas yang intens.</li>
+                <li><strong>Through:</strong> jam terendah saat kamu tiba-tiba merasa low energy dan kehilangan semangat, biasanya terjadi penurunan produktivitas secara drastis di pertengahan hari, sehingga cocok untuk kegiatan yang lebih santai.</li>
+                <li><strong>Rebound:</strong> ketika tubuh dan energi memuncak secara signifikan yang terjadi pada penutup hari.</li>
+            </ul>
+        </div>
+
+        <!-- Chronotypes Section -->
+        <div class="chronotypes-section">
+            <div class="chronotypes-title">4 Tipe Chronotype, yang Manakah Kamu?</div>
+            <div class="person-icon" style="position: absolute; top: 20px; right: 30px;">👨‍💻</div>
+            
+            <div class="chronotypes-grid">
+                <div class="chronotype-card">
+                    <div class="chronotype-number">1</div>
+                    <h3>The Dolphin Chronotype</h3>
+                    <p>Menurut data, populasi yang memiliki dolphin chronotype ini paling sedikit yaitu hanya 10%. Tipe ini suka rata-rata sensitif, mudah terbangun jika ada suara dan gerakan saat tidur atau sering merasa cemas. Oleh karena itu, mereka memiliki waktu tidur dan produktif yang tidak selalu, karena terkadang kondisi atau psikologis yang tidak diinginkan mempengaruhi jam tidur mereka. Waktu tidur untuk tipe ini dolphin chronotype yaitu jam 23.30, sedangkan waktu bangun terbaik pada pukul 06.30, dan waktu tidur merasa sangat produktif adalah pada pukul 15.00-19.00.</p>
+                </div>
+
+                <div class="chronotype-card">
+                    <div class="chronotype-number">2</div>
+                    <h3>The Bear Chronotype</h3>
+                    <p>Tipe ini paling sering ditemui, menurut riset Dr. Breus, terdapat 55% dari populasi yang memiliki bear chronotype yang cukup populer dengan tipe ini cukup waktu tidur dan bangun sesuai matahari serta lebih terkontrol. Pada tipe ini, umumnya tidak memiliki kesulitan dalam tidur, bahkan sangat mudah beristirahat untuk tidur malam. Bear chronotype memiliki energi pagi hingga sore hari, namun memiliki performa terbaik di jam 10.00 hingga 14.00, sedangkan jam terendah energi produktif pada jam 14.00-16.00, dan waktu tidur serta low-energy mulai balai merasa tapi ini merasa jam 22.00.</p>
+                </div>
+
+                <div class="chronotype-card">
+                    <div class="chronotype-number">3</div>
+                    <h3>The Lion Chronotype</h3>
+                    <p>Bertentangan terbalik dengan tipe wolf chronotype, lion chronotype justru lebih mudah bangun pagi, namun memiliki waktu tidur lebih awal dan karena energi dan vitalitas mereka pagi hari tapi memiliki energi serta toleransi penurunan di pagi hari, hingga pada pukul 06.00 - 12.00. Sedangkan waktu terendah tidur aktivitas pada pukul 22.00 dan bangun pada pukul 06.00.</p>
+                </div>
+
+                <div class="chronotype-card">
+                    <div class="chronotype-number">4</div>
+                    <h3>The Wolf Chronotype</h3>
+                    <p>Jika kamu merasa sulit untuk bangun pagi, bisa jadi kamu adalah tipe wolf chronotype. Meskipun begitu, kamu lebih memiliki banyak energi justru pada siang hingga sore hari. Tipe ini biasanya diambil oleh orang-orang yang cenderung kreatif, sehingga sering tidur larut malam dan membutuhkan lebih banyak waktu bangun pagi. Tipe wolf chronotype yaitu pukul 07.30, waktu paling produktif adalah pukul 17.00 hingga 11.00, dan waktu untuk mendapatkan tidur dengan kualitas terbaik adalah jam 00.00.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion Section -->
+        <div class="conclusion-section">
+            <h3>PENYIMPULAN SAYA</h3>
+            <p>Menjadi keuntungan tersendiri ketika kita memiliki rutinitas yang produktif. Sisi positifnya dapat meningkatkan efisiensi. Kita mampu mengelola waktu dan energi dengan maksimal. Melalui rutinitas yang produktif, sumber daya dapat dimanfaatkan tepat sasaran.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-icon">👤</div>
+            <div><strong>terimakasih</strong> • Mild Apriliana</div>
+        </div>
+    </div>
+</body>
+</html>
